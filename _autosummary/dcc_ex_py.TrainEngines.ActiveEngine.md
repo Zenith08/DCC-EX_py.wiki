@@ -4,6 +4,9 @@
 
 Bases: `object`
 
+Represents an engine currently active on the track that the command station knows about.
+TODO
+
 #### \_\_init_\_(cab)
 
 ### Methods
