@@ -1,12 +1,12 @@
 # dcc_ex_py.Turnouts.Turnout
 
-### *class* dcc_ex_py.Turnouts.Turnout(id)
+### *class* dcc_ex_py.Turnouts.Turnout(turnouts, id)
 
 Bases: `object`
 
 Represents a locally cached turnout and its properties.
 
-#### \_\_init_\_(id)
+#### \_\_init_\_(turnouts, id)
 
 Instantiates a turnout at the point we do not have any information on it. Sets everything to temp values to fill in later.
 
@@ -15,13 +15,15 @@ Instantiates a turnout at the point we do not have any information on it. Sets e
 
 ### Methods
 
-| [`__init__`](#dcc_ex_py.Turnouts.Turnout.__init__)(id)   | Instantiates a turnout at the point we do not have any information on it.   |
-|----------------------------------------------------------|-----------------------------------------------------------------------------|
+| [`__init__`](#dcc_ex_py.Turnouts.Turnout.__init__)(turnouts, id)   | Instantiates a turnout at the point we do not have any information on it.   |
+|--------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| [`set_state`](#dcc_ex_py.Turnouts.Turnout.set_state)(state)        | Requests that the turnout be set to the desired state.                      |
 
 ### Attributes
 
-| [`id`](#dcc_ex_py.Turnouts.Turnout.id)                           | The id of this turnout.                                                                                |
+| [`turnouts`](#dcc_ex_py.Turnouts.Turnout.turnouts)               | An internal reference to our own turnouts so we can send commands from this object.                    |
 |------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| [`id`](#dcc_ex_py.Turnouts.Turnout.id)                           | The id of this turnout.                                                                                |
 | [`controlType`](#dcc_ex_py.Turnouts.Turnout.controlType)         | The method being used to control this turnout (Defaults to LCN until we are told otherwise.)           |
 | [`thrown`](#dcc_ex_py.Turnouts.Turnout.thrown)                   | The state the turnout is currently in (Initializes to Closed).                                         |
 | [`address`](#dcc_ex_py.Turnouts.Turnout.address)                 | The primary DCC address for this turnout if it using DCC control (default 0).                          |
@@ -102,6 +104,15 @@ The digital output pin used by this turnout if it is being controled either by a
 
 The rate at which this turnout changes state if this turnout is being controlled by a servo.
 
+#### set_state(state)
+
+Requests that the turnout be set to the desired state.
+
+* **Parameters:**
+  **state** ([`TurnoutState`](dcc_ex_py.Helpers.TurnoutState.md#dcc_ex_py.Helpers.TurnoutState)) – The state to set the turnout to.
+* **Return type:**
+  `None`
+
 #### subaddress *: `int`*
 
 The DCC subaddress for this turnout if it is using DCC control.
@@ -113,3 +124,7 @@ The state the turnout is currently in (Initializes to Closed).
 #### thrown_position *: `int`*
 
 The pwm rate to use for the thrown position if this turnout is being controlled by a servo.
+
+#### turnouts *: [`Turnouts`](dcc_ex_py.Turnouts.Turnouts.md#dcc_ex_py.Turnouts.Turnouts)*
+
+An internal reference to our own turnouts so we can send commands from this object.

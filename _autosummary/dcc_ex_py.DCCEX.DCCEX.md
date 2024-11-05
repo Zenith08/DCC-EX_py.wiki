@@ -1,37 +1,41 @@
 # dcc_ex_py.DCCEX.DCCEX
 
-### *class* dcc_ex_py.DCCEX.DCCEX(ip, port)
+### *class* dcc_ex_py.DCCEX.DCCEX(ip, port, testMode=False)
 
 Bases: `object`
 
 Defines a connection to a DCC-EX server and provides interfaces for interacting with the different capabilities supported by the hardware.
 
-#### \_\_init_\_(ip, port)
+#### \_\_init_\_(ip, port, testMode=False)
 
 Create a new connection to a DCC-EX Server
 
 * **Parameters:**
   * **ip** (`str`) – The (local) ip address of the server to connect to. If you haven’t set this, it is probably ‘192.168.4.1’
   * **port** (`int`) – The numeric port to connect on, usually 2560.
+  * **testMode** (`bool`) – Used by the PyTest system to disable networking. Should be set to False for normal operation.
 
 ### Methods
 
-| [`__init__`](#dcc_ex_py.DCCEX.DCCEX.__init__)(ip, port)                               | Create a new connection to a DCC-EX Server                                                |
-|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| [`add_command_listener`](#dcc_ex_py.DCCEX.DCCEX.add_command_listener)(callback)       | Register a callback function to be called if we receive input from the DCC-EX Controller. |
-| [`remove_command_listener`](#dcc_ex_py.DCCEX.DCCEX.remove_command_listener)(callback) | Remove a callback function from the list of callbacks called when a packet is received.   |
-| [`send_command`](#dcc_ex_py.DCCEX.DCCEX.send_command)(command)                        | Send a string command to the DCC-EX Controller.                                           |
+| [`__init__`](#dcc_ex_py.DCCEX.DCCEX.__init__)(ip, port[, testMode])                   | Create a new connection to a DCC-EX Server                                                            |
+|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| [`add_command_listener`](#dcc_ex_py.DCCEX.DCCEX.add_command_listener)(callback)       | Register a callback function to be called if we receive input from the DCC-EX Controller.             |
+| [`quit`](#dcc_ex_py.DCCEX.DCCEX.quit)()                                               | Gracefully shut down the connection to DCC-EX by stopping the listener thread and closing the socket. |
+| [`remove_command_listener`](#dcc_ex_py.DCCEX.DCCEX.remove_command_listener)(callback) | Remove a callback function from the list of callbacks called when a packet is received.               |
+| [`send_command`](#dcc_ex_py.DCCEX.DCCEX.send_command)(command)                        | Send a string command to the DCC-EX Controller.                                                       |
 
 ### Attributes
 
-| [`track_power`](#dcc_ex_py.DCCEX.DCCEX.track_power)     | Wrapper for track power commands.       |
-|---------------------------------------------------------|-----------------------------------------|
-| [`train_engines`](#dcc_ex_py.DCCEX.DCCEX.train_engines) | Wrapper for train engine commands.      |
-| [`accessories`](#dcc_ex_py.DCCEX.DCCEX.accessories)     | Wrapper for accessory decoder commands. |
-| [`turnouts`](#dcc_ex_py.DCCEX.DCCEX.turnouts)           | Wrapper for turnout commands.           |
-| [`sensors`](#dcc_ex_py.DCCEX.DCCEX.sensors)             | Wrapper for sensor commands.            |
-| [`gpio`](#dcc_ex_py.DCCEX.DCCEX.gpio)                   | Wrapper for digital output commands.    |
-| [`memory`](#dcc_ex_py.DCCEX.DCCEX.memory)               | Wrapper for memory commands.            |
+| [`ip`](#dcc_ex_py.DCCEX.DCCEX.ip)                         | The ip address of the DCC-EX server this instance is connected to.   |
+|-----------------------------------------------------------|----------------------------------------------------------------------|
+| [`port`](#dcc_ex_py.DCCEX.DCCEX.port)                     | The port of the DCC-EX server this instance is connected to.         |
+| [`track_power`](#dcc_ex_py.DCCEX.DCCEX.track_power)       | Wrapper for track power commands.                                    |
+| [`train_engines`](#dcc_ex_py.DCCEX.DCCEX.train_engines)   | Wrapper for train engine commands.                                   |
+| [`accessories`](#dcc_ex_py.DCCEX.DCCEX.accessories)       | Wrapper for accessory decoder commands.                              |
+| [`turnouts`](#dcc_ex_py.DCCEX.DCCEX.turnouts)             | Wrapper for turnout commands.                                        |
+| [`sensors`](#dcc_ex_py.DCCEX.DCCEX.sensors)               | Wrapper for sensor commands.                                         |
+| [`digitalOutputs`](#dcc_ex_py.DCCEX.DCCEX.digitalOutputs) | Wrapper for digital output commands.                                 |
+| [`memory`](#dcc_ex_py.DCCEX.DCCEX.memory)                 | Wrapper for memory commands.                                         |
 
 #### \_init_listener()
 
@@ -40,7 +44,7 @@ Internal function to start the listener thread.
 * **Return type:**
   `None`
 
-#### \_init_sockets(ip, port)
+#### \_init_sockets()
 
 Internal function to create socket objects and connect to the server.
 
@@ -67,13 +71,28 @@ Register a callback function to be called if we receive input from the DCC-EX Co
 * **Return type:**
   `None`
 
-#### gpio *: [`DigitalOutputs`](dcc_ex_py.DigitalOutputs.DigitalOutputs.md#dcc_ex_py.DigitalOutputs.DigitalOutputs)*
+#### digitalOutputs *: [`DigitalOutputs`](dcc_ex_py.DigitalOutputs.DigitalOutputs.md#dcc_ex_py.DigitalOutputs.DigitalOutputs)*
 
 Wrapper for digital output commands.
+
+#### ip *: `str`*
+
+The ip address of the DCC-EX server this instance is connected to.
 
 #### memory *: [`Memory`](dcc_ex_py.Memory.Memory.md#dcc_ex_py.Memory.Memory)*
 
 Wrapper for memory commands.
+
+#### port *: `int`*
+
+The port of the DCC-EX server this instance is connected to.
+
+#### quit()
+
+Gracefully shut down the connection to DCC-EX by stopping the listener thread and closing the socket.
+
+* **Return type:**
+  `None`
 
 #### remove_command_listener(callback)
 

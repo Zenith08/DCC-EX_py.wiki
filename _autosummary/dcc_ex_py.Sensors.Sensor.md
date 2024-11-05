@@ -8,6 +8,7 @@ Represents a single sensor that can be monitored.
 
 #### \_\_init_\_(id, pin, inverted)
 
+## Internal Function, creating a new sensor has no meaning outside of the API.
 Instantiates a Sensor when we first learn about it either because we created it or the command station told us about it.
 If we don’t know this information at creation time, temporary values will be used and they will be filled in later.
 
@@ -18,16 +19,17 @@ If we don’t know this information at creation time, temporary values will be u
 
 ### Methods
 
-| [`__init__`](#dcc_ex_py.Sensors.Sensor.__init__)(id, pin, inverted)   | Instantiates a Sensor when we first learn about it either because we created it or the command station told us about it.   |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| [`__init__`](#dcc_ex_py.Sensors.Sensor.__init__)(id, pin, inverted)   | ## Internal Function, creating a new sensor has no meaning outside of the API.   |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------------|
 
 ### Attributes
 
-| [`id`](#dcc_ex_py.Sensors.Sensor.id)             | The id of this sensor.                                       |
-|--------------------------------------------------|--------------------------------------------------------------|
-| [`pin`](#dcc_ex_py.Sensors.Sensor.pin)           | The digital pin on the arduino used by this sensor.          |
-| [`inverted`](#dcc_ex_py.Sensors.Sensor.inverted) | Whether or not the command station is inverting this sensor. |
-| [`active`](#dcc_ex_py.Sensors.Sensor.active)     | Whether or not this sensor is detecting a train.             |
+| [`id`](#dcc_ex_py.Sensors.Sensor.id)                     | The id of this sensor.                                                 |
+|----------------------------------------------------------|------------------------------------------------------------------------|
+| [`pin`](#dcc_ex_py.Sensors.Sensor.pin)                   | The digital pin on the arduino used by this sensor.                    |
+| [`inverted`](#dcc_ex_py.Sensors.Sensor.inverted)         | Whether or not the command station is inverting this sensor.           |
+| [`active`](#dcc_ex_py.Sensors.Sensor.active)             | Whether or not this sensor is detecting a train.                       |
+| [`state_change`](#dcc_ex_py.Sensors.Sensor.state_change) | A set of listeners that will be called when this sensor changes state. |
 
 #### \_pin_and_inverted_later(pin, inverted)
 
@@ -63,3 +65,8 @@ Whether or not the command station is inverting this sensor.
 #### pin *: `int`*
 
 The digital pin on the arduino used by this sensor.
+
+#### state_change *: `list`[`Callable`[[[`Sensor`](#dcc_ex_py.Sensors.Sensor), `bool`], `None`]]*
+
+A set of listeners that will be called when this sensor changes state.
+The function receives this Sensor and a bool of whether the sensor is active.

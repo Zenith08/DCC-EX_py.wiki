@@ -42,7 +42,7 @@ Defines a turnout on the command station using a linear address DCC accessory de
   * **id** (`int`) – The id of the turnout to create.
   * **linear_address** (`int`) – The linear address of the accessory decoder + channel combination to set.
 * **Return type:**
-  `None`
+  [`Turnout`](dcc_ex_py.Turnouts.Turnout.md#dcc_ex_py.Turnouts.Turnout)
 
 #### create_dcc_turnout_subaddress(id, address, subaddress)
 
@@ -53,7 +53,7 @@ Defines a turnout on the command station using an address and subaddress DCC acc
   * **address** (`int`) – The non-linear address of the accessory decoder + channel combination to set.
   * **subaddress** (`int`) – For accessory decoders with multiple functions, subaddress chooses the function within the decoder.
 * **Return type:**
-  `None`
+  [`Turnout`](dcc_ex_py.Turnouts.Turnout.md#dcc_ex_py.Turnouts.Turnout)
 
 #### create_gpio_turnout(id, pin)
 
@@ -63,7 +63,7 @@ Defines a turnout on the command station controlled digitally by an output pin o
   * **id** (`int`) – The id of the turnout to create.
   * **pin** (`int`) – The digital pin on the Arduino this turnout uses.
 * **Return type:**
-  `None`
+  [`Turnout`](dcc_ex_py.Turnouts.Turnout.md#dcc_ex_py.Turnouts.Turnout)
 
 #### create_servo_turnout(id, pin, thrown_position, closed_position, profile)
 
@@ -76,7 +76,7 @@ Defines a turnout on the command station controlled by a servo attached to a dig
   * **closed_position** (`int`) – The PWM frequency to use when the turnout is closed.
   * **profile** ([`TurnoutProfiles`](dcc_ex_py.Helpers.TurnoutProfiles.md#dcc_ex_py.Helpers.TurnoutProfiles)) – Defines how quickly the turnout should be instructed to switch from one state to the other.
 * **Return type:**
-  `None`
+  [`Turnout`](dcc_ex_py.Turnouts.Turnout.md#dcc_ex_py.Turnouts.Turnout)
 
 #### delete_turnout(id)
 

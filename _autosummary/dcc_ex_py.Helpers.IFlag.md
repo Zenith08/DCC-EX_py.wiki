@@ -22,20 +22,41 @@ See DCC-EX documentation for more.
 
 ### Attributes
 
-| `real`                                                      | the real part of a complex number                    |
-|-------------------------------------------------------------|------------------------------------------------------|
-| `imag`                                                      | the imaginary part of a complex number               |
-| `numerator`                                                 | the numerator of a rational number in lowest terms   |
-| `denominator`                                               | the denominator of a rational number in lowest terms |
-| [`INVERTED`](#dcc_ex_py.Helpers.IFlag.INVERTED)             |                                                      |
-| [`DONT_RESTORE`](#dcc_ex_py.Helpers.IFlag.DONT_RESTORE)     |                                                      |
-| [`DEFAULT_ACTIVE`](#dcc_ex_py.Helpers.IFlag.DEFAULT_ACTIVE) |                                                      |
+| `real`                                                                            | the real part of a complex number                                    |
+|-----------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| `imag`                                                                            | the imaginary part of a complex number                               |
+| `numerator`                                                                       | the numerator of a rational number in lowest terms                   |
+| `denominator`                                                                     | the denominator of a rational number in lowest terms                 |
+| [`FORWARD_OPERATION`](#dcc_ex_py.Helpers.IFlag.FORWARD_OPERATION)                 | The pin operates normally, ON = High, OFF = Low.                     |
+| [`INVERTED_OPERATION`](#dcc_ex_py.Helpers.IFlag.INVERTED_OPERATION)               | The pin is inverted, ON = Low, OFF = High.                           |
+| [`RESTORE_STATE_ON_POWER_UP`](#dcc_ex_py.Helpers.IFlag.RESTORE_STATE_ON_POWER_UP) | The state of the pin is saved to EEPROM and is restored on power-up. |
+| [`SET_STATE_ON_POWER_UP`](#dcc_ex_py.Helpers.IFlag.SET_STATE_ON_POWER_UP)         | The pin is set to a default state on power-up.                       |
+| [`INACTIVE_ON_POWER_UP`](#dcc_ex_py.Helpers.IFlag.INACTIVE_ON_POWER_UP)           | The pin is set to OFF on power-up.                                   |
+| [`ACTIVE_ON_POWER_UP`](#dcc_ex_py.Helpers.IFlag.ACTIVE_ON_POWER_UP)               | The pin is set to ON on power-up.                                    |
 
-#### DEFAULT_ACTIVE *= 4*
+#### ACTIVE_ON_POWER_UP *= 4*
 
-#### DONT_RESTORE *= 2*
+The pin is set to ON on power-up.
 
-#### INVERTED *= 1*
+#### FORWARD_OPERATION *= 0*
+
+The pin operates normally, ON = High, OFF = Low.
+
+#### INACTIVE_ON_POWER_UP *= 0*
+
+The pin is set to OFF on power-up.
+
+#### INVERTED_OPERATION *= 1*
+
+The pin is inverted, ON = Low, OFF = High.
+
+#### RESTORE_STATE_ON_POWER_UP *= 0*
+
+The state of the pin is saved to EEPROM and is restored on power-up.
+
+#### SET_STATE_ON_POWER_UP *= 2*
+
+The pin is set to a default state on power-up.
 
 #### \_all_bits_ *= 7*
 
