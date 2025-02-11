@@ -85,7 +85,7 @@ If it does not exist, creates one and sets it up to have its details filled in l
 * **Parameters:**
   **cab** (`int`) – The DCC address of the target train.
 * **Return type:**
-  `TrainEngine`
+  [`TrainEngine`](dcc_ex_py.TrainEngines.TrainEngine.md#dcc_ex_py.TrainEngines.TrainEngine)
 * **Returns:**
   The local representation of the train engine at the given address.
 

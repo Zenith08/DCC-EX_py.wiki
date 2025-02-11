@@ -36,6 +36,7 @@ Create a new connection to a DCC-EX Server
 | [`sensors`](#dcc_ex_py.DCCEX.DCCEX.sensors)               | Wrapper for sensor commands.                                         |
 | [`digitalOutputs`](#dcc_ex_py.DCCEX.DCCEX.digitalOutputs) | Wrapper for digital output commands.                                 |
 | [`memory`](#dcc_ex_py.DCCEX.DCCEX.memory)                 | Wrapper for memory commands.                                         |
+| [`programming`](#dcc_ex_py.DCCEX.DCCEX.programming)       | Wrapper for CV programming commands.                                 |
 
 #### \_init_listener()
 
@@ -86,6 +87,10 @@ Wrapper for memory commands.
 #### port *: `int`*
 
 The port of the DCC-EX server this instance is connected to.
+
+#### programming *: [`CVProgrammer`](dcc_ex_py.CVProgrammer.CVProgrammer.md#dcc_ex_py.CVProgrammer.CVProgrammer)*
+
+Wrapper for CV programming commands.
 
 #### quit()
 
