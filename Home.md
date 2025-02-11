@@ -5,9 +5,9 @@ This package wraps the protocol described in the [DCC-EX Native Commands Summary
 
 Take a look at these examples:
 
-* [Amtrak Sound Example](amtrak.md)
-* [Multiple Train Example](multitrain.md)
+* [Amtrak Example](https://github.com/Zenith08/DCC-EX_py/wiki/amtrak)
+* [Multitrain Example](https://github.com/Zenith08/DCC-EX_py/wiki/multitrain)
 
 # Auto-Generated Documentation
 
-* [DCCEX_py documentation](index.md)
+* [API](https://github.com/Zenith08/DCC-EX_py/wiki/api)
