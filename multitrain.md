@@ -1,6 +1,6 @@
 # Multiple Train Example
 
-The goal of this project was to build off the [Amtrak Sound Example](amtrak.md) project, this time with 3 trains running independently. The trains are old Bachmann DCC equipped trains with no sound this time. Additionally, I added a DCC decoder to the rotary snowplow.
+The goal of this project was to build off the [Amtrak]([https://github.com/Zenith08/DCC-EX_py/wiki/Amtrak](https://github.com/Zenith08/DCC-EX_py/wiki/Amtrak)) project, this time with 3 trains running independently. The trains are old Bachmann DCC equipped trains with no sound this time. Additionally, I added a DCC decoder to the rotary snowplow.
 Here is a video of the final result:
 // video embed
 
@@ -10,7 +10,7 @@ Also like last time, the crossing is being controlled by EX-RAIL automation on t
 Once again, `async def main()` is the entry point which runs a brief initialization to set track power and turnouts to the correct state.
 .. code-block:
 
-```default
+```python
 async def main():
 
     command.track_power.power_select_track(ActiveState.ON, Track.MAIN)
@@ -21,7 +21,7 @@ async def main():
 Then, a task is started for each train and they begin to run:
 .. code-block:
 
-```default
+```python
 async with asyncio.TaskGroup() as tg:
 
     task1 = tg.create_task(snow_blower_route())
@@ -33,7 +33,7 @@ Each train’s task is similar to the main loop seen in the Amtrak example. This
 Here is an excerpt from the Tram’s operation with some notes added:
 .. code-block:
 
-```default
+```python
 while True:
 
     print("T: Awaiting WM to move to mainline 1 end")

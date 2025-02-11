@@ -7,17 +7,20 @@ Here is a video of the final result:
 First, the script establishes a connection to the server, then we create local representations of all of the objects on the railroad we will be interacting with.
 .. code-block:
 
-```default
+```python
 ## Init everything
 command: DCCEX = DCCEX("192.168.4.1", 2560)
+
 befCrossingRoot: Sensor = command.sensors.define_sensor(1, 49, False)
 beforeCrossing: AsyncSensor = AsyncSensor(befCrossingRoot)
 aftCrossingRoot: Sensor = command.sensors.define_sensor(2, 45, False)
 afterCrossing: AsyncSensor = AsyncSensor(aftCrossingRoot)
+
 stationCCW: Turnout = command.turnouts.create_dcc_turnout(1001, 1)
 stationCW: Turnout = command.turnouts.create_dcc_turnout(1004, 4)
 mainlineFront: Turnout = command.turnouts.create_dcc_turnout(1002, 2)
 mainlineBack: Turnout = command.turnouts.create_dcc_turnout(1005, 5)
+
 amtrak: TrainEngine = command.train_engines.get_engine(5)
 ```
 
@@ -26,13 +29,12 @@ It is not strictly necessary to get the turnouts, they are only retrieved here t
 This project uses asyncio to allow multiple things to happen at once. `async def main()` is the entry point for that.
 .. code-block:
 
-```default
+```python
 async def main() -> None:
     command.track_power.power_select_track(ActiveState.ON, Track.MAIN)
     print("Track power on.")
     await asyncio.sleep(1)
     async with asyncio.TaskGroup() as tg:
-
         task1 = tg.create_task(startup_sequence())
         task2 = tg.create_task(turnout_fix())
 ```
@@ -44,12 +46,11 @@ Now we have the loop.
 First, `await horn_sequence(1)` invokes another task to play the horn for 1 second.
 .. code-block:
 
-```default
+```python
 async def horn_sequence(timeInSecs: float) -> None:
     """Asynchronously plays the horn for the specified lenght of time"""
     print(f"Horn start {timeInSecs}")
     if soundLevel >= SoundLevel.HORN_AND_BELL:
-
         amtrak.set_function(2, ActiveState.ON)
         await asyncio.sleep(timeInSecs)
         amtrak.set_function(2, ActiveState.OFF)
@@ -62,7 +63,7 @@ From here, the main workflow with this API is meant to be a series of commands t
 This code covers the first entire loop of the train around the track.
 .. code-block:
 
-```default
+```python
 amtrak.set_speed(60, Direction.FORWARD)
 print("Train moving.")
 await beforeCrossing.active()
