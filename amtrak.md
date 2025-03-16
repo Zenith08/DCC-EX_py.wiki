@@ -2,10 +2,11 @@
 
 The goal of this project was a single train running around the tracks with sound cues based on sensors. The locomotive is a DCC+Sound Enabled Walthers Mainline F40 Phase 2.
 Here is a video of the final result:
-// video embed
+
+[![Demo Video]([http://img.youtube.com/vi/8A_f9tJLWSE/0.jpg)](https://youtu.be/8A_f9tJLWSE](http://img.youtube.com/vi/8A_f9tJLWSE/0.jpg)](https://youtu.be/8A_f9tJLWSE))
 
 First, the script establishes a connection to the server, then we create local representations of all of the objects on the railroad we will be interacting with.
-.. code-block:
+
 
 ```python
 ## Init everything
@@ -27,7 +28,7 @@ amtrak: TrainEngine = command.train_engines.get_engine(5)
 It is not strictly necessary to get the turnouts, they are only retrieved here to ensure they start in the correct (straight-on) position.
 
 This project uses asyncio to allow multiple things to happen at once. `async def main()` is the entry point for that.
-.. code-block:
+
 
 ```python
 async def main() -> None:
@@ -44,7 +45,7 @@ The other begins the startup sound sequence on the locomotive (if sound is enabl
 
 Now we have the loop.
 First, `await horn_sequence(1)` invokes another task to play the horn for 1 second.
-.. code-block:
+
 
 ```python
 async def horn_sequence(timeInSecs: float) -> None:
@@ -61,7 +62,7 @@ async def horn_sequence(timeInSecs: float) -> None:
 After that, the train starts moving with `amtrak.set_speed(60, Direction.FORWARD)`.
 From here, the main workflow with this API is meant to be a series of commands to the train separated by await calls for different sensors or triggers.
 This code covers the first entire loop of the train around the track.
-.. code-block:
+
 
 ```python
 amtrak.set_speed(60, Direction.FORWARD)

@@ -1,6 +1,6 @@
 # dcc_ex_py.Helpers.ActiveState
 
-### *class* dcc_ex_py.Helpers.ActiveState(value, names=None, \*, module=None, qualname=None, type=None, start=1, boundary=None)
+### *class* dcc_ex_py.Helpers.ActiveState(value)
 
 Bases: `StrEnum`
 

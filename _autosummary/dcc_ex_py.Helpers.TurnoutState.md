@@ -1,6 +1,6 @@
 # dcc_ex_py.Helpers.TurnoutState
 
-### *class* dcc_ex_py.Helpers.TurnoutState(value, names=None, \*, module=None, qualname=None, type=None, start=1, boundary=None)
+### *class* dcc_ex_py.Helpers.TurnoutState(value)
 
 Bases: `StrEnum`
 

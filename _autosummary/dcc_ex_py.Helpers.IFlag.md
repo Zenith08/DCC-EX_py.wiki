@@ -1,6 +1,6 @@
 # dcc_ex_py.Helpers.IFlag
 
-### *class* dcc_ex_py.Helpers.IFlag(value, names=None, \*, module=None, qualname=None, type=None, start=1, boundary=None)
+### *class* dcc_ex_py.Helpers.IFlag(value)
 
 Bases: `IntFlag`
 
@@ -16,7 +16,7 @@ See DCC-EX documentation for more.
 | `bit_length`()                                                    | Number of bits necessary to represent self in binary.                      |
 | `bit_count`()                                                     | Number of ones in the binary representation of the absolute value of self. |
 | `to_bytes`([length, byteorder, signed])                           | Return an array of bytes representing an integer.                          |
-| `from_bytes`([byteorder, signed])                                 | Return the integer represented by the given array of bytes.                |
+| `from_bytes`(bytes[, byteorder, signed])                          | Return the integer represented by the given array of bytes.                |
 | `as_integer_ratio`()                                              | Return integer ratio.                                                      |
 | [`__init__`](#dcc_ex_py.Helpers.IFlag.__init__)(\*args, \*\*kwds) |                                                                            |
 
